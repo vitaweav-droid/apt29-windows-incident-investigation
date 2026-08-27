@@ -1,0 +1,22 @@
+title: PowerShell Certificate Private Key Export Activity
+id: c2c27421-e4a9-4d5a-b8f2-9f9c7bcbb01e
+status: experimental
+description: Detects PowerShell script content that enumerates certificates and exports PFX files.
+author: SOC incident investigation lab
+date: '2026-08-27'
+logsource:
+  category: ps_script
+  product: windows
+detection:
+  selection:
+    ScriptBlockText|contains:
+    - Export-PfxCertificate
+    - 'Get-ChildItem -Path cert:'
+  condition: selection
+falsepositives:
+- Certificate administration and backup procedures
+- PKI migration or certificate lifecycle automation
+level: high
+tags:
+- attack.t1552.004
+- attack.t1059.001

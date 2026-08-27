@@ -1,0 +1,20 @@
+title: PSEXESVC Spawning Executable From Windows Temp
+id: e1a333c8-f18d-4583-a9fd-b1e87e1b5809
+status: experimental
+description: Detects a PSEXESVC child executable launched from the Windows Temp directory.
+author: SOC incident investigation lab
+date: '2026-08-27'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith: \PSEXESVC.exe
+    Image|contains: \Windows\Temp\
+  condition: selection
+falsepositives:
+- Authorized PsExec administration that intentionally starts temporary executables
+level: high
+tags:
+- attack.t1569.002
+- attack.t1021.002

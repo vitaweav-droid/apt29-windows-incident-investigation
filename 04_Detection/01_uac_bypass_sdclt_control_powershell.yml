@@ -1,0 +1,27 @@
+title: Suspicious Elevated PowerShell Spawned By Control After SDCLT Chain
+id: a53a5a6f-9c4d-47c7-935d-58fc6bf66a32
+status: experimental
+description: Detects PowerShell spawned by control.exe with bypass/hidden flags, a pattern observed after an sdclt.exe UAC-bypass-style chain.
+author: SOC incident investigation lab
+date: '2026-08-27'
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    ParentImage|endswith: \control.exe
+  selection_flags:
+    CommandLine|contains|all:
+    - bypass
+    - hidden
+  condition: selection_image and selection_flags
+falsepositives:
+- Rare legitimate administrative automation launched through Control Panel components
+- Software deployment workflows using PowerShell with hidden windows
+level: high
+tags:
+- attack.t1548.002
+- attack.t1059.001

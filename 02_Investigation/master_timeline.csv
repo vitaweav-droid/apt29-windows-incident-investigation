@@ -1,0 +1,26 @@
+﻿UTC Time,Host,Log Source,Evidence,Analyst Interpretation
+2020-05-02 02:55:56.157,SCRANTON,Sysmon 1,C:\ProgramData\victim\[RLO]cod.3aka3.scr launched by explorer.exe as DMEVALS\pbeesly,Initial suspicious user-context execution
+2020-05-02 02:58:42.401,SCRANTON,Sysmon 1,cmd.exe launched sdclt.exe at Medium integrity,Start of UAC-bypass-style elevation chain
+2020-05-02 02:58:43.008,SCRANTON,Sysmon 1,sdclt.exe observed at High integrity,Integrity transition supports privilege elevation
+2020-05-02 02:58:43.212,SCRANTON,Sysmon 1,sdclt.exe -> control.exe /name Microsoft.BackupAndRestoreCenter at High integrity,Auto-elevated process chain
+2020-05-02 02:58:44.325,SCRANTON,Sysmon 1,control.exe -> PowerShell -noni -noexit -ep bypass -window hidden; script reads monkey.png and executes decoded bytes with IEX,High-integrity hidden PowerShell execution
+2020-05-02 03:02:04.324,SCRANTON,Sysmon 1,PowerShell launched sdelete64.exe against the original .scr payload,Evidence-removal behavior
+2020-05-02 03:04:15.421,SCRANTON,Sysmon 12/13,HKLM\System\CurrentControlSet\Services\javamtsup created; ImagePath javamtsup.exe; Start=2; LocalSystem,Persistence via auto-start Windows service
+2020-05-02 03:04:16.785,SCRANTON,System 7045,"Java(TM) Virtual Machine Support Service installed, auto-start, LocalSystem",Independent service-installation evidence
+2020-05-02 03:04:23.681,SCRANTON,Sysmon 11,PowerShell created C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp\hostui.lnk,Second persistence mechanism via Startup folder
+2020-05-02 03:04:57.406,SCRANTON,PowerShell 4104,Get-PrivateKeys enumerated LocalMachine certificates and called Export-PfxCertificate,Credential-access / private-key collection behavior
+2020-05-02 03:04:57.460,SCRANTON,Sysmon 11,PowerShell created C:\Users\pbeesly\Downloads\coyn5igj.3io.pfx,Successful PFX artifact creation
+2020-05-02 03:08:35.270,SCRANTON,Sysmon 11,PowerShell created C:\Users\pbeesly\AppData\Roaming\OfficeSupplies.7z,Local archive/staging artifact
+2020-05-02 03:08:50.846,SCRANTON,Sysmon 1,"rundll32.exe used davclnt.dll,DavSetCookie for 192.168.0.4 / http://192.168.0.4/webdav",WebDAV transfer infrastructure observed
+2020-05-02 03:08:52.394,SCRANTON,PowerShell 800,Copy-Item moved OfficeSupplies.7z to WebDavShare:\OfficeSupplies.7z,Exfiltration action supported by PowerShell telemetry
+2020-05-02 03:09:24.808,SCRANTON,PowerShell 4104,Invoke-Command -ComputerName NASHUA executed a remote process/session query,WinRM / PowerShell remoting to second host
+2020-05-02 03:11:18.784,SCRANTON,Sysmon 1,PsExec64.exe targeted \\NASHUA using DMEVALS\pbeesly credentials to start C:\Windows\Temp\python.exe,PsExec-based lateral movement
+2020-05-02 03:11:39.934,NASHUA,Sysmon 1,services.exe -> C:\Windows\PSEXESVC.exe as SYSTEM,Remote service execution on NASHUA
+2020-05-02 03:11:40.213,NASHUA,Sysmon 1,PSEXESVC.exe -> C:\Windows\Temp\python.exe as DMEVALS\pbeesly,Remote payload execution confirmed
+2020-05-02 03:15:05.142,NASHUA,Sysmon 3,python.exe began repeated TCP connections to 192.168.0.4:8443,Sustained outbound communications
+2020-05-02 03:16:00.205,NASHUA,PowerShell 4104,"Recursive search for documents, archives, mail files and names containing pass/login/admin/vpn; Compress-Archive to APPDATA\working.zip","Automated discovery, collection and local staging"
+2020-05-02 03:16:19.395,NASHUA,Sysmon 1,Rar.exe a -hp... created Desktop\working.zip from APPDATA\working.zip,Password-protected archive staging
+2020-05-02 03:16:52.456,NASHUA,Sysmon 1,sdelete64.exe targeted C:\Windows\Temp\Rar.exe,Anti-forensic cleanup
+2020-05-02 03:17:41.353,NASHUA,Sysmon 23,sdelete64.exe deleted/shredded Desktop\working.zip,Staged-data cleanup
+2020-05-02 03:19:14.118,SCRANTON,Sysmon 1,services.exe -> javamtsup.exe as NT AUTHORITY\SYSTEM,Previously installed service persistence executed
+2020-05-02 03:21:19.014,SCRANTON,Sysmon 1,explorer.exe -> cmd.exe /c hostui.bat -> PowerShell -> hostui.exe,Startup persistence executed after user logon
