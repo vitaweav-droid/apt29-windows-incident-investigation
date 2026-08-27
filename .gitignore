@@ -1,0 +1,11 @@
+# Raw dataset - intentionally excluded
+*.json
+*.zip
+
+# Local analysis outputs
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
