@@ -28,34 +28,17 @@ The case reconstructs a multi-stage compromise across `SCRANTON` and `NASHUA`, i
 ## Attack chain
 
 ```mermaid
-SCRANTON
-  ↓
-Suspicious .scr execution
-  ↓
-UAC bypass / privilege escalation
-  ↓
-Hidden high-integrity PowerShell
-  ↓
-Persistence
-  ├─ javamtsup service
-  └─ hostui.lnk Startup
-  ↓
-Private-key / PFX collection
-  ↓
-WebDAV transfer
-  ↓
-WinRM + PsExec lateral movement
-  ↓
-NASHUA
-  ↓
-PSEXESVC → python.exe
-  ↓
-File discovery & staging
-  ↓
-Password-protected RAR
-  ↓
-SDelete cleanup
-
+flowchart TD
+    A["Suspicious .scr execution<br/>SCRANTON"] --> B["sdclt / control<br/>UAC-bypass-style elevation"]
+    B --> C["High-integrity hidden PowerShell<br/>monkey.png -> decoded IEX"]
+    C --> D["Persistence<br/>javamtsup service + hostui.lnk"]
+    D --> E["Private-key collection<br/>Export-PfxCertificate"]
+    E --> F["Archive + WebDAV transfer<br/>OfficeSupplies.7z"]
+    F --> G["WinRM / Invoke-Command<br/>to NASHUA"]
+    G --> H["PsExec lateral movement<br/>PSEXESVC -> python.exe"]
+    H --> I["Collection / staging<br/>working.zip"]
+    I --> J["Password-protected RAR"]
+    J --> K["SDelete cleanup"]
 ```
 
 ## High-value evidence
